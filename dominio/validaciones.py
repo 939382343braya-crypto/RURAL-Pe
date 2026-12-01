@@ -48,6 +48,19 @@ def validar_fecha(fecha):
     return fecha
 
 
+def validar_hora(hora):
+    hora = campo_obligatorio(hora, "hora")
+    if len(hora) != 5 or hora[2] != ":":
+        raise ValueError("Use el formato de hora HH:MM.")
+    if not hora[:2].isdigit() or not hora[3:].isdigit():
+        raise ValueError("Use el formato de hora HH:MM.")
+    try:
+        datetime.strptime(hora, "%H:%M")
+    except ValueError:
+        raise ValueError("Use el formato de hora HH:MM.")
+    return hora
+
+
 def validar_cantidad(cantidad):
     cantidad = campo_obligatorio(cantidad, "cantidad")
     if not cantidad.isdigit() or int(cantidad) <= 0:

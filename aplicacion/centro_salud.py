@@ -6,7 +6,7 @@ from dominio.modelos import (
 )
 from dominio.validaciones import (
     validar_dni, validar_texto_persona, validar_edad, validar_comunidad,
-    validar_fecha, validar_cantidad, campo_obligatorio
+    validar_fecha, validar_hora, validar_cantidad, campo_obligatorio
 )
 
 
@@ -86,6 +86,7 @@ class CentroSalud:
         fecha = validar_fecha(fecha)
         if datetime.strptime(fecha, "%Y-%m-%d").date() < datetime.today().date():
             raise ValueError("No se pueden agendar citas en fechas pasadas.")
+        hora = validar_hora(hora)
         if hora not in self.HORARIOS:
             raise ValueError("Seleccione un horario dentro de la atención: 08:00–12:00 o 14:00–17:00.")
         for cita in self.citas:

@@ -1,6 +1,8 @@
 import unittest
 from datetime import date, timedelta
-from dominio.validaciones import validar_dni, validar_texto_persona, validar_comunidad
+from dominio.validaciones import (
+    validar_dni, validar_texto_persona, validar_comunidad, validar_hora
+)
 from aplicacion.centro_salud import CentroSalud
 from aplicacion.reportes import generar_comparativa, generar_resumen_calidad
 
@@ -56,6 +58,10 @@ class PruebasRuralP(unittest.TestCase):
     def test_reportes_usan_saltos_de_linea_reales(self):
         self.assertIn("\n", generar_comparativa())
         self.assertIn("\n", generar_resumen_calidad())
+
+    def test_hora_rechaza_formato_invalido(self):
+        with self.assertRaises(ValueError):
+            validar_hora("8:00")
 
 
 if __name__ == "__main__":
