@@ -24,6 +24,9 @@ class HistoriaClinica:
         self.notas = []
 
     def agregar_nota(self, nota):
+        nota = str(nota).strip()
+        if not nota:
+            raise ValueError("La nota clínica no puede estar vacía.")
         self.notas.append(nota)
 
 

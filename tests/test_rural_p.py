@@ -89,6 +89,12 @@ class PruebasRuralP(unittest.TestCase):
         self.assertEqual(cancelada.estado, "Cancelada")
         self.assertEqual(cancelada.paciente.estado, "En espera")
 
+    def test_historia_clinica_rechaza_nota_vacia(self):
+        paciente = self.centro.registrar_paciente(
+            "12345678", "Ana Torres", "22", "Agopampa")
+        with self.assertRaises(ValueError):
+            paciente.historia.agregar_nota("   ")
+
     def _crear_cita_atendida(self):
         paciente = self.centro.registrar_paciente(
             "12345678", "Ana Torres", "22", "Agopampa")
