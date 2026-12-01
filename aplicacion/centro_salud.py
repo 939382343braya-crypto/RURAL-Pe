@@ -153,11 +153,13 @@ class CentroSalud:
         promedio = total_edades / len(self.pacientes) if self.pacientes else 0
         pendientes = list(filter(lambda c: c.estado == "Pendiente", self.citas))
         atendidas = list(filter(lambda c: c.estado == "Atendida", self.citas))
+        canceladas = list(filter(lambda c: c.estado == "Cancelada", self.citas))
         return {
             "pacientes": len(self.pacientes),
             "personal": len(self.personal),
             "citas_pendientes": len(pendientes),
             "citas_atendidas": len(atendidas),
+            "citas_canceladas": len(canceladas),
             "recetas": len(self.recetas),
             "edad_promedio": promedio,
             "adultos_mayores": ", ".join(nombres) if nombres else "Ninguno",

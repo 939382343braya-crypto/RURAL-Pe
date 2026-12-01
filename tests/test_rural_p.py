@@ -56,6 +56,7 @@ class PruebasRuralP(unittest.TestCase):
         datos = self.centro.reporte_general()
         self.assertIn("pacientes", datos)
         self.assertEqual(datos["medicamentos"], 3)
+        self.assertIn("citas_canceladas", datos)
 
     def test_reportes_usan_saltos_de_linea_reales(self):
         self.assertIn("\n", generar_comparativa())
