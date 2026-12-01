@@ -120,6 +120,7 @@ class VentanaPrincipal:
         self.c_fecha.insert(0, date.today().isoformat())
         self.c_hora = self._campo(form, "Horario", self.centro.HORARIOS)
         self._boton(form, "Agendar cita", self._agendar_cita)
+        self._boton(form, "Cancelar cita pendiente", self._cancelar_cita)
 
     def _crear_atenciones(self):
         form, self.t_recetas = self._formulario_y_tabla(
@@ -191,6 +192,9 @@ class VentanaPrincipal:
         medico = medicos[i] if i >= 0 else None
         self._ejecutar(lambda: self.centro.agendar_cita(
             self.c_dni.get(), medico, self.c_motivo.get(), self.c_fecha.get(), self.c_hora.get()))
+
+    def _cancelar_cita(self):
+        self._ejecutar(lambda: self.centro.cancelar_cita(self.c_dni.get()))
 
     def _atender_cita(self):
         self._ejecutar(lambda: self.centro.atender_cita(self.a_dni.get()))

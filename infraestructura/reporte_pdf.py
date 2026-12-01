@@ -29,6 +29,7 @@ def exportar_reporte_pdf(centro, ruta):
         ("Personal registrado", "personal"),
         ("Citas pendientes", "citas_pendientes"),
         ("Citas atendidas", "citas_atendidas"),
+        ("Citas canceladas", "citas_canceladas"),
         ("Recetas despachadas", "recetas"),
         ("Medicamentos en almacén", "medicamentos"),
         ("Unidades totales en stock", "stock_total"),
