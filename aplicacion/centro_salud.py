@@ -109,6 +109,17 @@ class CentroSalud:
         pendientes[0].atender()
         return pendientes[0]
 
+    def cancelar_cita(self, dni):
+        dni = validar_dni(dni)
+        pendientes = [
+            cita for cita in reversed(self.citas)
+            if cita.paciente.coincide_dni(dni) and cita.estado == "Pendiente"
+        ]
+        if not pendientes:
+            raise ValueError("El paciente no tiene citas pendientes.")
+        pendientes[0].cancelar()
+        return pendientes[0]
+
     def registrar_medicamento(self, codigo, nombre, stock):
         codigo = campo_obligatorio(codigo, "código")
         nombre = validar_texto_persona(nombre, "nombre del medicamento")

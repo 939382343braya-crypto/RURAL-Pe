@@ -90,6 +90,12 @@ class Cita:
         nota = f"Atención {self.fecha}: {self.motivo}"
         self.paciente.historia.agregar_nota(nota)
 
+    def cancelar(self):
+        if self.estado != "Pendiente":
+            raise ValueError("Solo se pueden cancelar citas pendientes.")
+        self.estado = "Cancelada"
+        self.paciente.estado = "En espera"
+
 
 class Medicamento:
     def __init__(self, codigo, nombre, stock):

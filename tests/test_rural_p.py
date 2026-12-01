@@ -81,6 +81,14 @@ class PruebasRuralP(unittest.TestCase):
         with self.assertRaises(ValueError):
             receta.agregar_item(medicamento, 1)
 
+    def test_cancelar_cita_pendiente(self):
+        cita = self._crear_cita_atendida()
+        cita.estado = "Pendiente"
+        cita.paciente.estado = "Con cita"
+        cancelada = self.centro.cancelar_cita(cita.paciente.dni)
+        self.assertEqual(cancelada.estado, "Cancelada")
+        self.assertEqual(cancelada.paciente.estado, "En espera")
+
     def _crear_cita_atendida(self):
         paciente = self.centro.registrar_paciente(
             "12345678", "Ana Torres", "22", "Agopampa")
