@@ -2,6 +2,10 @@
 from datetime import datetime
 
 
+def _solo_digitos_ascii(valor):
+    return bool(valor) and all("0" <= caracter <= "9" for caracter in valor)
+
+
 def campo_obligatorio(valor, etiqueta):
     valor = str(valor).strip()
     if not valor:
@@ -11,7 +15,7 @@ def campo_obligatorio(valor, etiqueta):
 
 def validar_dni(dni):
     dni = campo_obligatorio(dni, "DNI")
-    if not dni.isdigit():
+    if not _solo_digitos_ascii(dni):
         raise ValueError("El DNI solo debe contener números.")
     if len(dni) != 8:
         raise ValueError("El DNI debe tener exactamente 8 dígitos.")
@@ -30,7 +34,7 @@ def validar_texto_persona(texto, etiqueta="nombre"):
 
 def validar_edad(edad):
     edad = campo_obligatorio(edad, "edad")
-    if not edad.isdigit() or not 0 <= int(edad) <= 120:
+    if not _solo_digitos_ascii(edad) or not 0 <= int(edad) <= 120:
         raise ValueError("La edad debe ser un número entre 0 y 120.")
     return int(edad)
 
@@ -52,7 +56,7 @@ def validar_hora(hora):
     hora = campo_obligatorio(hora, "hora")
     if len(hora) != 5 or hora[2] != ":":
         raise ValueError("Use el formato de hora HH:MM.")
-    if not hora[:2].isdigit() or not hora[3:].isdigit():
+    if not _solo_digitos_ascii(hora[:2]) or not _solo_digitos_ascii(hora[3:]):
         raise ValueError("Use el formato de hora HH:MM.")
     try:
         datetime.strptime(hora, "%H:%M")
@@ -63,6 +67,6 @@ def validar_hora(hora):
 
 def validar_cantidad(cantidad):
     cantidad = campo_obligatorio(cantidad, "cantidad")
-    if not cantidad.isdigit() or int(cantidad) <= 0:
+    if not _solo_digitos_ascii(cantidad) or int(cantidad) <= 0:
         raise ValueError("La cantidad debe ser un número entero mayor que cero.")
     return int(cantidad)

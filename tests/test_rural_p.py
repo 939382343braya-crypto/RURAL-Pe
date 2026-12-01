@@ -1,7 +1,8 @@
 import unittest
 from datetime import date, timedelta
 from dominio.validaciones import (
-    validar_dni, validar_texto_persona, validar_comunidad, validar_hora
+    validar_dni, validar_texto_persona, validar_comunidad, validar_hora,
+    validar_edad, validar_cantidad
 )
 from aplicacion.centro_salud import CentroSalud
 from aplicacion.reportes import generar_comparativa, generar_resumen_calidad
@@ -62,6 +63,14 @@ class PruebasRuralP(unittest.TestCase):
     def test_hora_rechaza_formato_invalido(self):
         with self.assertRaises(ValueError):
             validar_hora("8:00")
+
+    def test_datos_numericos_rechazan_digitos_unicode(self):
+        with self.assertRaises(ValueError):
+            validar_dni("١٢٣٤٥٦٧٨")
+        with self.assertRaises(ValueError):
+            validar_edad("٢٢")
+        with self.assertRaises(ValueError):
+            validar_cantidad("٢")
 
 
 if __name__ == "__main__":
