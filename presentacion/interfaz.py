@@ -228,8 +228,8 @@ class VentanaPrincipal:
 
     def _mostrar_reporte(self):
         datos = self.centro.reporte_general()
-        texto = "\\n".join(f"{clave}: {valor}" for clave, valor in datos.items())
-        self._mostrar("REPORTE GENERAL - RURAL-P\\n\\n" + texto)
+        texto = "\n".join(f"{clave}: {valor}" for clave, valor in datos.items())
+        self._mostrar("REPORTE GENERAL - RURAL-P\n\n" + texto)
 
     def _mostrar(self, texto):
         self.salida.delete("1.0", tk.END)
