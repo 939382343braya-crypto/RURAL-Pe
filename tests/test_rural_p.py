@@ -6,6 +6,7 @@ from dominio.validaciones import (
 )
 from aplicacion.centro_salud import CentroSalud
 from aplicacion.reportes import generar_comparativa, generar_resumen_calidad
+from dominio.modelos import Receta
 
 
 class PruebasRuralP(unittest.TestCase):
@@ -71,6 +72,23 @@ class PruebasRuralP(unittest.TestCase):
             validar_edad("٢٢")
         with self.assertRaises(ValueError):
             validar_cantidad("٢")
+
+    def test_receta_rechaza_medicamento_duplicado(self):
+        cita = self._crear_cita_atendida()
+        receta = Receta(cita, "Tomar después de comer")
+        medicamento = self.centro.almacen.buscar("MED001")
+        receta.agregar_item(medicamento, 1)
+        with self.assertRaises(ValueError):
+            receta.agregar_item(medicamento, 1)
+
+    def _crear_cita_atendida(self):
+        paciente = self.centro.registrar_paciente(
+            "12345678", "Ana Torres", "22", "Agopampa")
+        fecha = (date.today() + timedelta(days=1)).isoformat()
+        cita = self.centro.agendar_cita(
+            "12345678", self.centro.personal[0], "Consulta", fecha, "08:00")
+        cita.atender()
+        return cita
 
 
 if __name__ == "__main__":

@@ -140,6 +140,8 @@ class Receta:
     def agregar_item(self, medicamento, cantidad):
         if self.despachada:
             raise ValueError("La receta ya fue despachada.")
+        if any(item_medicamento is medicamento for item_medicamento, _ in self.items):
+            raise ValueError("El medicamento ya fue agregado a esta receta.")
         if not medicamento.hay_stock(cantidad):
             raise ValueError(f"No hay stock suficiente de {medicamento.nombre}.")
         self.items.append((medicamento, cantidad))
