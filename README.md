@@ -31,6 +31,7 @@ Se quitaron los decoradores `@property`. Los atributos se trabajan directamente 
 
 - Registrar pacientes y personal: Médico, Enfermero y Obstetra.
 - Agendar citas y registrar atenciones.
+- Cancelar citas que todavía estén pendientes.
 - Guardar notas básicas en la historia clínica.
 - Registrar medicamentos y consultar existencias.
 - Emitir recetas y descontar el stock al despacharlas.
@@ -45,6 +46,8 @@ Se quitaron los decoradores `@property`. Los atributos se trabajan directamente 
 - Fecha: formato `AAAA-MM-DD`; no permite agendar en fechas pasadas.
 - Horarios: 08:00–12:00 y 14:00–17:00.
 - Cantidades y stock: números enteros mayores que cero.
+- Los datos numéricos aceptan únicamente dígitos ASCII.
+- Los horarios deben usar el formato `HH:MM`.
 
 ## Integración de los siete temas
 
